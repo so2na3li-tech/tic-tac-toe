@@ -1,0 +1,404 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+
+    font-family: 'Nunito', sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffe5f0,
+            #e9ddff,
+            #e0f4ff
+        );
+}
+
+/* Floating decorations */
+
+.decoration {
+    position: fixed;
+    font-size: 35px;
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.flower1 {
+    top: 10%;
+    left: 10%;
+}
+
+.flower2 {
+    top: 20%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.flower3 {
+    bottom: 15%;
+    left: 12%;
+    animation-delay: 2s;
+}
+
+.flower4 {
+    bottom: 12%;
+    right: 12%;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(12deg);
+    }
+}
+
+/* Main container */
+
+.game-container {
+    width: 410px;
+    max-width: 100%;
+
+    padding: 28px 25px;
+
+    background: rgba(255, 255, 255, 0.82);
+
+    border: 3px solid white;
+    border-radius: 32px;
+
+    box-shadow:
+        0 15px 45px rgba(160, 110, 180, 0.2);
+
+    backdrop-filter: blur(15px);
+
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+
+header {
+    text-align: center;
+    margin-bottom: 23px;
+}
+
+.top-icon {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #a36cba;
+    font-size: 34px;
+}
+
+.subtitle {
+    color: #c18bad;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Scoreboard */
+
+.scoreboard {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.score-card {
+    flex: 1;
+    padding: 12px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid white;
+}
+
+.player-x {
+    background: #ffe1ed;
+}
+
+.player-o {
+    background: #e9e1ff;
+}
+
+.player-symbol {
+    display: block;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.player-x .player-symbol {
+    color: #e77ca8;
+}
+
+.player-o .player-symbol {
+    color: #9d83d9;
+}
+
+.player-name {
+    display: block;
+    color: #987caa;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.score {
+    display: block;
+    color: #86669d;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+/* Status */
+
+.status-box {
+    text-align: center;
+    background: #f8edff;
+    padding: 12px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+
+    color: #a078b9;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Game board */
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: 3px solid white;
+    border-radius: 21px;
+
+    background: linear-gradient(
+        145deg,
+        #ffe7f1,
+        #f0e7ff
+    );
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 43px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 12px #b994d52b;
+
+    transition: 0.25s ease;
+}
+
+.cell:hover:empty {
+    transform: scale(1.06);
+    background: #fce0f3;
+}
+
+.cell:active {
+    transform: scale(0.94);
+}
+
+.cell.x {
+    color: #e779a7;
+    animation: pop 0.3s ease;
+}
+
+.cell.o {
+    color: #9576d1;
+    animation: pop 0.3s ease;
+}
+
+.cell.winner {
+    background: #d9f8e8;
+    border-color: #9ddbbd;
+    animation: glow 0.8s infinite alternate;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.5);
+        opacity: 0.3;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px #9ddbbd;
+    }
+
+    to {
+        box-shadow: 0 0 18px #80d9aa;
+    }
+}
+
+/* Control buttons */
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.controls button {
+    flex: 1;
+    padding: 12px 5px;
+
+    border: 2px solid white;
+    border-radius: 17px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.restart-btn {
+    background: #ffddeb;
+    color: #bd6f99;
+}
+
+.newgame-btn {
+    background: #e8ddff;
+    color: #9275c2;
+}
+
+.controls button:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.04);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #b18bbd;
+    font-size: 11px;
+    margin-top: 23px;
+}
+
+/* Winner popup */
+
+.popup {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(90, 60, 110, 0.35);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    z-index: 10;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-content {
+    width: 320px;
+    max-width: 100%;
+    padding: 30px 20px;
+
+    background: white;
+    border: 3px solid #ffe0ef;
+    border-radius: 30px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 40px #8c68a544;
+
+    animation: appear 0.4s ease;
+}
+
+.popup-emoji {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.popup-content h2 {
+    color: #ae77c4;
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+}
+
+.popup-content p {
+    color: #b38aaf;
+    font-size: 14px;
+    margin: 12px 0 20px;
+}
+
+.popup-content button {
+    background: linear-gradient(135deg, #f7cde4, #d9c7ff);
+    border: 2px solid white;
+    border-radius: 20px;
+    padding: 12px 25px;
+
+    color: #885caa;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+
+    cursor: pointer;
+}
+
+.popup-content button:hover {
+    transform: scale(1.05);
+}
+
+/* Mobile responsive */
+
+@media(max-width: 480px) {
+
+    .game-container {
+        padding: 23px 17px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .cell {
+        font-size: 36px;
+    }
+
+    .decoration {
+        font-size: 24px;
+    }
+}

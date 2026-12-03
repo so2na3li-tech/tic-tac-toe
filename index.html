@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kawaii Tic Tac Toe ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="decoration flower flower1">🌸</div>
+    <div class="decoration flower flower2">🌷</div>
+    <div class="decoration flower flower3">✨</div>
+    <div class="decoration flower flower4">💗</div>
+
+    <main class="game-container">
+
+        <header>
+            <div class="top-icon">🎀</div>
+
+            <h1>Tic Tac Toe</h1>
+
+            <p class="subtitle">
+                A little game of X's and O's ♡
+            </p>
+        </header>
+
+        <!-- Scoreboard -->
+
+        <section class="scoreboard">
+
+            <div class="score-card player-x">
+                <span class="player-symbol">✿ X</span>
+                <span class="player-name">Player One</span>
+                <span class="score" id="scoreX">0</span>
+            </div>
+
+            <div class="score-card player-o">
+                <span class="player-symbol">♡ O</span>
+                <span class="player-name">Player Two</span>
+                <span class="score" id="scoreO">0</span>
+            </div>
+
+        </section>
+
+        <!-- Game Status -->
+
+        <div class="status-box">
+            <span id="status">Player X's turn 🌸</span>
+        </div>
+
+        <!-- Game Board -->
+
+        <section class="game-board" id="board">
+
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+
+        </section>
+
+        <!-- Buttons -->
+
+        <div class="controls">
+
+            <button id="restartBtn" class="restart-btn">
+                ↻ Restart Round
+            </button>
+
+            <button id="newGameBtn" class="newgame-btn">
+                ♡ New Game
+            </button>
+
+        </div>
+
+        <footer>
+            Made with love & sprinkles 🌷
+        </footer>
+
+    </main>
+
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <div class="popup-emoji" id="popupEmoji">🎉</div>
+            <h2 id="popupTitle">Yay! You Won!</h2>
+            <p id="popupMessage">Congratulations!</p>
+            <button id="popupBtn">Play Again ♡</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
